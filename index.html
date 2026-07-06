@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA DRIFT — Arcade Espacial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="hud-box" id="hud-score">SCORE<br><span id="score-val">0</span></div>
+    <div class="hud-box" id="hud-lives">VIDAS<br><span id="lives-val">🚀🚀🚀</span></div>
+    <div class="hud-box" id="hud-level">NIVEL<br><span id="level-val">1</span></div>
+  </div>
+
+  <div id="start-screen" class="overlay">
+    <h1 class="title">NOVA <span>DRIFT</span></h1>
+    <p class="subtitle">Esquiva los asteroides · Recolecta orbes de energía</p>
+    <div class="controls">
+      <p><b>← → ↑ ↓</b> o <b>W A S D</b> — Mover nave</p>
+      <p><b>P</b> — Pausa</p>
+    </div>
+    <button id="start-btn" class="arcade-btn">JUGAR</button>
+    <p class="hint">Los orbes dorados dan puntos · Los orbes azules dan escudo</p>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <h1 class="title small">PAUSA</h1>
+    <button id="resume-btn" class="arcade-btn">CONTINUAR</button>
+  </div>
+
+  <div id="gameover-screen" class="overlay hidden">
+    <h1 class="title small">FIN DEL JUEGO</h1>
+    <p class="subtitle">Puntuación final: <span id="final-score">0</span></p>
+    <p class="subtitle best">Récord: <span id="best-score">0</span></p>
+    <button id="restart-btn" class="arcade-btn">REINTENTAR</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #030308;
+  font-family: 'Orbitron', sans-serif;
+}
+
+#game-wrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #0b0c1f 0%, #030308 70%);
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-box {
+  color: #7cf9ff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+  background: rgba(10, 14, 30, 0.55);
+  border: 2px solid #2fe3ff;
+  border-radius: 8px;
+  padding: 6px 14px;
+  box-shadow: 0 0 12px rgba(47, 227, 255, 0.5), inset 0 0 10px rgba(47, 227, 255, 0.15);
+  text-shadow: 0 0 6px #2fe3ff;
+}
+
+#hud-score span { color: #ffe066; text-shadow: 0 0 8px #ffe066; font-size: 14px; }
+#hud-lives span { font-size: 14px; letter-spacing: 2px; }
+#hud-level span { color: #ff5ecb; text-shadow: 0 0 8px #ff5ecb; font-size: 14px; }
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(ellipse at center, rgba(10,10,25,0.88) 0%, rgba(2,2,8,0.96) 100%);
+  z-index: 10;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay.hidden { display: none; }
+
+.title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 42px;
+  color: #fff;
+  text-shadow: 0 0 10px #2fe3ff, 0 0 30px #2fe3ff, 0 0 60px #ff5ecb;
+  letter-spacing: 4px;
+  animation: pulseTitle 2.2s ease-in-out infinite;
+}
+
+.title span {
+  color: #ffe066;
+  text-shadow: 0 0 10px #ffe066, 0 0 30px #ff8c00;
+}
+
+.title.small { font-size: 26px; }
+
+@keyframes pulseTitle {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(1.25); transform: scale(1.03); }
+}
+
+.subtitle {
+  font-family: 'Orbitron', sans-serif;
+  color: #a9c4ff;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.subtitle.best span, .subtitle span#final-score { color: #ffe066; font-weight: 700; }
+
+.controls {
+  color: #7cf9ff;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 6px 0;
+}
+
+.hint {
+  color: #6b7a99;
+  font-size: 12px;
+  max-width: 460px;
+}
+
+.arcade-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: #030308;
+  background: linear-gradient(180deg, #7cf9ff, #2fe3ff);
+  border: none;
+  padding: 16px 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(47, 227, 255, 0.7), 0 6px 0 #1490a8;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  letter-spacing: 2px;
+}
+
+.arcade-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(47, 227, 255, 0.9), 0 8px 0 #1490a8;
+}
+
+.arcade-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 20px rgba(47, 227, 255, 0.7), 0 2px 0 #1490a8;
+}
+
+@media (max-width: 600px) {
+  .title { font-size: 26px; }
+  .hud-box { font-size: 8px; padding: 4px 8px; }
+  .hud-box span { font-size: 11px !important; }
+}
